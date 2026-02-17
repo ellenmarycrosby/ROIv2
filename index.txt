@@ -1,0 +1,1053 @@
+```html
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<div class="sg-roi-calc" id="sgRoiCalc">
+  <style>
+    /* === COLORS === */
+    .sg-roi-calc {
+      --sg-lilac: #B4ABFF;
+      --sg-black: #000000;
+      --sg-white: #FFFFFF;
+      --sg-green: #CCFF42;
+      --sg-orange: #FF5B22;
+      --sg-lilac-light: #E8E5FF;
+      --sg-lilac-bg: #F5F4FF;
+      --sg-gray-100: #F7F7F8;
+      --sg-gray-300: #D1D1D6;
+      --sg-gray-500: #6E6E73;
+      --sg-error: #DC3545;
+      width: 100%;
+      color: var(--sg-black);
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* === WEBFLOW RESET === */
+    .sg-roi-calc h2, .sg-roi-calc h3, .sg-roi-calc p,
+    .sg-roi-calc form, .sg-roi-calc fieldset, .sg-roi-calc legend,
+    .sg-roi-calc label, .sg-roi-calc button, .sg-roi-calc input {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      font: inherit;
+      color: inherit;
+      background: none;
+    }
+    .sg-roi-calc button { cursor: pointer; }
+
+    .sg-roi-calc,
+    .sg-roi-calc * {
+      box-sizing: border-box;
+    }
+
+    /* === GLOBAL LAYOUT === */
+    .sg-roi-calc .screen {
+      opacity: 1;
+      transition: opacity 0.25s ease;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .sg-roi-calc .screen.is-hidden {
+      display: none;
+      opacity: 0;
+    }
+
+    .sg-roi-calc .inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px;
+    }
+
+    .sg-roi-calc .sharegate-label {
+      font-size: 14px;
+      line-height: 1.3;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--sg-black);
+      margin-bottom: 14px;
+    }
+
+    .sg-roi-calc .headline {
+      font-size: 36px;
+      line-height: 1.2;
+      font-weight: 700;
+      color: var(--sg-black);
+    }
+
+    .sg-roi-calc .subheadline {
+      margin-top: 12px;
+      font-size: 16px;
+      line-height: 1.6;
+      font-weight: 400;
+      color: var(--sg-black);
+    }
+
+    /* === BUTTONS === */
+    .sg-roi-calc .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      padding: 0 32px;
+      background: var(--sg-black);
+      color: var(--sg-white);
+      border: none;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-decoration: none;
+    }
+
+    .sg-roi-calc .btn-primary:hover {
+      background: #333333;
+    }
+
+    .sg-roi-calc .btn-primary:focus-visible,
+    .sg-roi-calc .btn-secondary:focus-visible,
+    .sg-roi-calc .back-link:focus-visible,
+    .sg-roi-calc .text-link:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(180, 171, 255, 0.35);
+      border-radius: 8px;
+    }
+
+    .sg-roi-calc .btn-primary.is-disabled,
+    .sg-roi-calc .btn-primary:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .sg-roi-calc .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      padding: 0 32px;
+      background: transparent;
+      color: var(--sg-black);
+      border: 1px solid var(--sg-black);
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .sg-roi-calc .btn-secondary:hover {
+      background: var(--sg-gray-100);
+    }
+
+    .sg-roi-calc .text-link {
+      font-size: 14px;
+      color: var(--sg-gray-500);
+      text-decoration: underline;
+      background: none;
+      border: none;
+      padding: 0;
+      margin-top: 14px;
+    }
+
+    /* === SCREEN 0: INTRO === */
+    .sg-roi-calc .screen-intro {
+      background: var(--sg-lilac);
+    }
+
+    .sg-roi-calc .screen-intro .inner {
+      padding: 64px 48px;
+    }
+
+    .sg-roi-calc .intro-cta {
+      margin-top: 32px;
+    }
+
+    /* === SCREENS 1-8: QUESTIONS === */
+    .sg-roi-calc .screen-question {
+      background: var(--sg-white);
+      border: 1px solid var(--sg-gray-300);
+    }
+
+    .sg-roi-calc .progress-text {
+      font-size: 13px;
+      color: var(--sg-gray-500);
+      margin-bottom: 8px;
+    }
+
+    .sg-roi-calc .progress-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--sg-gray-300);
+      overflow: hidden;
+    }
+
+    .sg-roi-calc .progress-fill {
+      height: 4px;
+      border-radius: 2px;
+      background: var(--sg-lilac);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .sg-roi-calc .question-title {
+      margin-top: 32px;
+      font-size: 24px;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--sg-black);
+    }
+
+    .sg-roi-calc .question-helper {
+      margin-top: 8px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--sg-gray-500);
+    }
+
+    .sg-roi-calc .answers-wrap {
+      margin: 0;
+      padding: 0;
+    }
+
+    .sg-roi-calc .answer-item {
+      margin-bottom: 12px;
+    }
+
+    .sg-roi-calc .answer-input {
+      position: absolute;
+      opacity: 0.0001;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .sg-roi-calc .answer-card {
+      display: block;
+      width: 100%;
+      padding: 16px 20px;
+      border: 2px solid var(--sg-gray-300);
+      border-radius: 12px;
+      background: var(--sg-white);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .sg-roi-calc .answer-card:hover {
+      border-color: var(--sg-lilac-light);
+      background: var(--sg-lilac-bg);
+    }
+
+    .sg-roi-calc .answer-card.selected {
+      border-color: var(--sg-lilac);
+      background: var(--sg-lilac-bg);
+    }
+
+    .sg-roi-calc .answer-input:focus + .answer-card {
+      outline: none;
+      border-color: var(--sg-lilac);
+      box-shadow: 0 0 0 3px rgba(180, 171, 255, 0.2);
+    }
+
+    .sg-roi-calc .answer-card-label {
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--sg-black);
+      line-height: 1.4;
+    }
+
+    .sg-roi-calc .answer-card-desc {
+      margin-top: 4px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--sg-gray-500);
+    }
+
+    .sg-roi-calc .nav-row {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+
+    .sg-roi-calc .back-link {
+      margin-right: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--sg-black);
+      text-decoration: none;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    .sg-roi-calc .back-link.is-hidden {
+      visibility: hidden;
+      pointer-events: none;
+      width: 0;
+      margin-right: 0;
+    }
+
+    .sg-roi-calc .callout {
+      background: var(--sg-lilac-bg);
+      border-left: 3px solid var(--sg-lilac);
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--sg-gray-500);
+      margin-bottom: 24px;
+    }
+
+    .sg-roi-calc .callout.is-hidden {
+      display: none;
+    }
+
+    /* === SCREEN 9: RESULTS === */
+    .sg-roi-calc .screen-results {
+      background: var(--sg-white);
+      border: 1px solid var(--sg-gray-300);
+    }
+
+    .sg-roi-calc .hero-metric {
+      margin-top: 24px;
+      padding: 20px 28px;
+      border-radius: 12px;
+      background: var(--sg-black);
+      display: inline-block;
+      max-width: 100%;
+      word-wrap: break-word;
+    }
+
+    .sg-roi-calc .hero-metric-label {
+      margin: 0 0 8px;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--sg-white);
+      font-weight: 400;
+    }
+
+    .sg-roi-calc .hero-metric-value {
+      margin: 0;
+      font-size: 48px;
+      line-height: 1.1;
+      font-weight: 700;
+      color: var(--sg-green);
+    }
+
+    .sg-roi-calc .metrics-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .sg-roi-calc .metric-item {
+      border: 1px solid var(--sg-gray-300);
+      border-radius: 12px;
+      padding: 16px;
+      background: var(--sg-white);
+    }
+
+    .sg-roi-calc .metric-value {
+      margin: 0 0 6px;
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 600;
+      color: var(--sg-black);
+    }
+
+    .sg-roi-calc .metric-value.negative {
+      color: var(--sg-orange);
+    }
+
+    .sg-roi-calc .metric-label {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.4;
+      font-weight: 400;
+      color: var(--sg-gray-500);
+    }
+
+    .sg-roi-calc .result-cards {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .sg-roi-calc .result-card {
+      background: var(--sg-white);
+      border: 1px solid var(--sg-gray-300);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .sg-roi-calc .card-heading {
+      margin: 0 0 12px;
+      font-size: 18px;
+      line-height: 1.3;
+      font-weight: 600;
+      color: var(--sg-black);
+    }
+
+    .sg-roi-calc .card-line {
+      margin: 0 0 8px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--sg-black);
+    }
+
+    .sg-roi-calc .card-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .sg-roi-calc .result-text-block {
+      margin-top: 24px;
+    }
+
+    .sg-roi-calc .result-line {
+      margin: 0 0 10px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--sg-black);
+    }
+
+    .sg-roi-calc .result-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .sg-roi-calc .negative-note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--sg-orange);
+      border-radius: 8px;
+      color: var(--sg-black);
+      background: #fff7f3;
+      font-size: 14px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .sg-roi-calc .forward-signal {
+      margin-top: 24px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--sg-gray-500);
+    }
+
+    .sg-roi-calc .results-actions {
+      margin-top: 32px;
+    }
+
+    .sg-roi-calc .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      border: 0;
+      padding: 0;
+      clip: rect(0, 0, 0, 0);
+      overflow: hidden;
+    }
+
+    /* Hide number spinners (required parity with V1 fixes) */
+    .sg-roi-calc input[type="number"]::-webkit-inner-spin-button,
+    .sg-roi-calc input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .sg-roi-calc input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 640px) {
+      .sg-roi-calc .inner,
+      .sg-roi-calc .screen-intro .inner {
+        padding: 24px;
+      }
+
+      .sg-roi-calc .headline {
+        font-size: 30px;
+      }
+
+      .sg-roi-calc .hero-metric {
+        display: block;
+        padding: 20px;
+      }
+
+      .sg-roi-calc .hero-metric-value {
+        font-size: 40px;
+      }
+
+      .sg-roi-calc .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .sg-roi-calc .nav-row {
+        align-items: flex-start;
+      }
+    }
+  </style>
+
+  <!-- === SCREEN 0: INTRO === -->
+  <section class="screen screen-intro" id="screenIntro" aria-labelledby="introTitle">
+    <div class="inner">
+      <p class="sharegate-label">ShareGate Protect</p>
+      <h2 class="headline" id="introTitle">What is governance friction costing you?</h2>
+      <p class="subheadline">Estimate the time and cost your team could reclaim with ShareGate Protect.</p>
+      <div class="intro-cta">
+        <button type="button" class="btn-primary" id="startBtn">Start your impact analysis</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- === SCREENS 1-8: QUESTION WIZARD === -->
+  <section class="screen screen-question is-hidden" id="screenQuestion" aria-labelledby="questionTitle">
+    <div class="inner">
+      <p class="progress-text" id="progressText">Question 1 of 8</p>
+      <div class="progress-track" id="progressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1" aria-label="Question progress">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <h2 class="question-title" id="questionTitle"></h2>
+      <p class="question-helper" id="questionHelper"></p>
+
+      <div class="callout is-hidden" id="stepCallout">
+        To ensure accuracy, this next question covers a separate category of effort. Do not include hours already reported in previous steps.
+      </div>
+
+      <form id="questionForm">
+        <fieldset>
+          <legend class="sr-only">Select one answer</legend>
+          <div class="answers-wrap" id="answersWrap"></div>
+        </fieldset>
+      </form>
+
+      <div class="nav-row">
+        <button type="button" class="back-link" id="backBtn">‹ Back</button>
+        <button type="button" class="btn-primary is-disabled" id="nextBtn" disabled aria-disabled="true">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- === SCREEN 9: RESULTS === -->
+  <section class="screen screen-results is-hidden" id="screenResults" aria-labelledby="resultsTitle">
+    <div class="inner">
+      <p class="sharegate-label">ShareGate Protect</p>
+      <h2 class="headline" id="resultsTitle">Your Governance Impact Summary</h2>
+
+      <div class="hero-metric">
+        <p class="hero-metric-label">Total estimated annual savings</p>
+        <p class="hero-metric-value" id="heroTotalSavings">$0</p>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-item">
+          <p class="metric-value" id="metricHours">0</p>
+          <p class="metric-label">Hours reclaimed per year</p>
+        </div>
+        <div class="metric-item">
+          <p class="metric-value" id="metricFte">0.0</p>
+          <p class="metric-label">FTE equivalent</p>
+        </div>
+        <div class="metric-item">
+          <p class="metric-value" id="metricRoi">0%</p>
+          <p class="metric-label">ROI %</p>
+        </div>
+        <div class="metric-item">
+          <p class="metric-value" id="metricPayback">0.0 months</p>
+          <p class="metric-label">Payback period</p>
+        </div>
+      </div>
+
+      <div class="result-cards">
+        <article class="result-card">
+          <h3 class="card-heading">Oversharing &amp; Access Drift</h3>
+          <p class="card-line">Savings: <strong id="cardOvershareSavings">$0</strong></p>
+          <p class="card-line">Hours reclaimed: <strong id="cardOvershareHours">0</strong></p>
+        </article>
+
+        <article class="result-card">
+          <h3 class="card-heading">Copilot &amp; AI Readiness</h3>
+          <p class="card-line">Savings: <strong id="cardAiSavings">$0</strong></p>
+          <p class="card-line">Hours reclaimed: <strong id="cardAiHours">0</strong></p>
+        </article>
+
+        <article class="result-card">
+          <h3 class="card-heading">Cost Optimization</h3>
+          <p class="card-line">Savings: <strong id="cardStorageSavings">$0</strong></p>
+          <p class="card-line">Hours reclaimed: <strong>No hours modeled</strong></p>
+        </article>
+      </div>
+
+      <div class="result-text-block">
+        <p class="result-line" id="assumptionsLine">Based on Low governance maturity (35% estimated reduction) at $0/hr.</p>
+        <p class="result-line" id="protectCostLine">Annual Protect cost: $0 (based on 0 users × $18/user/year)</p>
+        <p class="result-line" id="netAnnualValueLine">Net annual value: $0</p>
+      </div>
+
+      <p class="negative-note" id="negativeRoiNote">
+        Based on these inputs, the estimated savings do not exceed the annual cost of Protect. Consider whether additional governance effort across your team may not be captured here.
+      </p>
+
+      <p class="forward-signal">
+        This model reflects Protect's current See and Fix capabilities. As Automate capabilities launch, the operational impact will expand.
+      </p>
+
+      <div class="results-actions">
+        <button type="button" class="btn-secondary" id="adjustBtn">Adjust your inputs</button>
+        <br>
+        <button type="button" class="text-link" id="startOverBtn">Start over</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // === STEP DEFINITIONS (1-8) ===
+    var steps = [
+      {
+        key: 'userCount',
+        question: 'How many Microsoft 365 users does your organization have?',
+        helper: 'Total licensed users across your tenant.',
+        options: [
+          { label: 'Under 250', desc: 'Small team or single office', value: 150 },
+          { label: '250–500', desc: 'Growing organization', value: 375 },
+          { label: '501–1,000', desc: 'Mid-size organization', value: 750 },
+          { label: '1,001–5,000', desc: 'Large organization', value: 2500 },
+          { label: '5,000+', desc: 'Enterprise', value: 7500 }
+        ]
+      },
+      {
+        key: 'hourlyRate',
+        question: 'What is your fully loaded IT hourly cost?',
+        helper: 'Include salary, benefits, and overhead — not just base pay.',
+        options: [
+          { label: '$40–$55/hr', desc: 'Junior admin or smaller org', value: 48 },
+          { label: '$55–$75/hr', desc: 'Mid-level admin or mid-size org', value: 65 },
+          { label: '$75–$100/hr', desc: 'Senior admin or large org', value: 85 },
+          { label: '$100+/hr', desc: 'Specialized or high cost-of-living area', value: 115 }
+        ]
+      },
+      {
+        key: 'identificationHours',
+        question: 'How many hours per month does your team spend identifying broad or unclear access?',
+        helper: "Time spent reviewing who has access to what across SharePoint, Teams, Groups, and OneDrive. Do not include time correcting issues — that's next.",
+        options: [
+          { label: 'Less than 5 hours', desc: 'Minimal review effort', value: 3 },
+          { label: '5–15 hours', desc: 'Regular but limited reviews', value: 10 },
+          { label: '15–30 hours', desc: 'Significant ongoing effort', value: 22 },
+          { label: '30+ hours', desc: 'Major time investment', value: 45 }
+        ]
+      },
+      {
+        key: 'correctionHours',
+        question: 'How many hours per month does your team spend correcting unsafe access?',
+        helper: 'Time fixing oversharing — removing links, adjusting permissions, cleaning up guest access. Only count remediation effort, not the identification time from the previous question.',
+        options: [
+          { label: 'Less than 5 hours', desc: 'Minimal fixes', value: 3 },
+          { label: '5–15 hours', desc: 'Regular cleanup', value: 10 },
+          { label: '15–30 hours', desc: 'Significant remediation', value: 22 },
+          { label: '30+ hours', desc: 'Heavy ongoing cleanup', value: 45 }
+        ]
+      },
+      {
+        key: 'aiValidationHours',
+        question: 'How much effort do you expect for AI/Copilot readiness validation?',
+        helper: 'Total hours to validate permissions, ownership, and exposure before enabling Copilot. Only count effort separate from the oversharing work in previous steps.',
+        options: [
+          { label: 'Not planning this yet', desc: "We'll tackle AI readiness later", value: 0 },
+          { label: 'Light validation (20–60 hrs)', desc: 'Quick review of key areas', value: 40 },
+          { label: 'Moderate validation (60–150 hrs)', desc: 'Thorough access review', value: 100 },
+          { label: 'Major project (150+ hrs)', desc: 'Full-scale validation effort', value: 200 }
+        ]
+      },
+      {
+        key: 'storageGrowthCost',
+        question: 'What is your estimated annual collaboration storage growth cost?',
+        helper: 'Projected incremental storage cost over the next 12 months — not total storage spend.',
+        options: [
+          { label: 'Under $5,000/year', desc: 'Modest growth', value: 2500 },
+          { label: '$5,000–$15,000/year', desc: 'Moderate growth', value: 10000 },
+          { label: '$15,000–$40,000/year', desc: 'Significant growth', value: 25000 },
+          { label: '$40,000+/year', desc: 'Rapid expansion', value: 60000 },
+          { label: 'Not sure', desc: "We don't track this closely", value: 5000 }
+        ]
+      },
+      {
+        key: 'storageAttributionPct',
+        question: 'What percentage of that storage growth comes from inactive or unmanaged workspaces?',
+        helper: 'Your best estimate of growth driven by abandoned, duplicate, or unmanaged content.',
+        options: [
+          { label: 'Less than 10%', desc: 'Most growth is intentional', value: 5 },
+          { label: '10–25%', desc: 'Some waste and sprawl', value: 18 },
+          { label: '25–50%', desc: 'Significant unmanaged content', value: 35 },
+          { label: 'More than 50%', desc: 'Major sprawl problem', value: 60 },
+          { label: 'Not sure', desc: 'Hard to estimate', value: 25 }
+        ]
+      },
+      {
+        key: 'governanceMaturity',
+        question: 'How would you describe your current governance maturity?',
+        helper: 'This calibrates the estimated impact of Protect on your environment.',
+        options: [
+          { label: 'Low', desc: 'Ad hoc governance. No formal processes. Mostly reactive.', value: 'Low' },
+          { label: 'Medium', desc: 'Some processes exist. Partial visibility. Inconsistent enforcement.', value: 'Medium' },
+          { label: 'High', desc: 'Established processes. Good visibility. Consistent but manual effort.', value: 'High' }
+        ]
+      }
+    ];
+
+    // === STATE ===
+    var currentStep = 1; // 1..8
+    var answers = {};    // { userCount:150, ... }
+
+    // === DOM REFERENCES ===
+    var screenIntro = document.getElementById('screenIntro');
+    var screenQuestion = document.getElementById('screenQuestion');
+    var screenResults = document.getElementById('screenResults');
+
+    var startBtn = document.getElementById('startBtn');
+    var backBtn = document.getElementById('backBtn');
+    var nextBtn = document.getElementById('nextBtn');
+    var adjustBtn = document.getElementById('adjustBtn');
+    var startOverBtn = document.getElementById('startOverBtn');
+
+    var progressText = document.getElementById('progressText');
+    var progressTrack = document.getElementById('progressTrack');
+    var progressFill = document.getElementById('progressFill');
+    var questionTitle = document.getElementById('questionTitle');
+    var questionHelper = document.getElementById('questionHelper');
+    var answersWrap = document.getElementById('answersWrap');
+    var stepCallout = document.getElementById('stepCallout');
+
+    // Result fields
+    var heroTotalSavings = document.getElementById('heroTotalSavings');
+    var metricHours = document.getElementById('metricHours');
+    var metricFte = document.getElementById('metricFte');
+    var metricRoi = document.getElementById('metricRoi');
+    var metricPayback = document.getElementById('metricPayback');
+    var cardOvershareSavings = document.getElementById('cardOvershareSavings');
+    var cardOvershareHours = document.getElementById('cardOvershareHours');
+    var cardAiSavings = document.getElementById('cardAiSavings');
+    var cardAiHours = document.getElementById('cardAiHours');
+    var cardStorageSavings = document.getElementById('cardStorageSavings');
+    var assumptionsLine = document.getElementById('assumptionsLine');
+    var protectCostLine = document.getElementById('protectCostLine');
+    var netAnnualValueLine = document.getElementById('netAnnualValueLine');
+    var negativeRoiNote = document.getElementById('negativeRoiNote');
+
+    // === HELPERS ===
+    function fmtDollar(n) {
+      return '$' + Math.round(n).toLocaleString('en-US');
+    }
+
+    function fmtHours(n) {
+      return Math.round(n).toLocaleString('en-US');
+    }
+
+    function fmtFte(n) {
+      return (Math.round(n * 10) / 10).toFixed(1);
+    }
+
+    function fmtPct(n) {
+      return Math.round(n).toLocaleString('en-US') + '%';
+    }
+
+    function fmtMonths(n) {
+      return (Math.round(n * 10) / 10).toFixed(1) + ' months';
+    }
+
+    function showScreen(screenEl) {
+      screenIntro.classList.add('is-hidden');
+      screenQuestion.classList.add('is-hidden');
+      screenResults.classList.add('is-hidden');
+      screenEl.style.opacity = '0';
+      screenEl.classList.remove('is-hidden');
+      void screenEl.offsetWidth;
+      screenEl.style.opacity = '1';
+      document.getElementById('sgRoiCalc').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function getStepData(stepNumber) {
+      return steps[stepNumber - 1];
+    }
+
+    function setNextEnabled(isEnabled) {
+      nextBtn.disabled = !isEnabled;
+      nextBtn.setAttribute('aria-disabled', isEnabled ? 'false' : 'true');
+      if (isEnabled) {
+        nextBtn.classList.remove('is-disabled');
+      } else {
+        nextBtn.classList.add('is-disabled');
+      }
+    }
+
+    function renderStep() {
+      var stepData = getStepData(currentStep);
+      var key = stepData.key;
+      var savedAnswer = answers[key];
+
+      // Progress
+      progressText.textContent = 'Question ' + currentStep + ' of 8';
+      progressTrack.setAttribute('aria-valuenow', String(currentStep));
+      progressFill.style.width = ((currentStep / 8) * 100) + '%';
+
+      // Question content
+      questionTitle.textContent = stepData.question;
+      questionHelper.textContent = stepData.helper;
+
+      // Anti-double-counting callout before Step 5
+      if (currentStep === 5) {
+        stepCallout.classList.remove('is-hidden');
+      } else {
+        stepCallout.classList.add('is-hidden');
+      }
+
+      // Back button
+      if (currentStep === 1) {
+        backBtn.classList.add('is-hidden');
+      } else {
+        backBtn.classList.remove('is-hidden');
+      }
+
+      // Options
+      answersWrap.innerHTML = '';
+      for (var i = 0; i < stepData.options.length; i++) {
+        var opt = stepData.options[i];
+        var inputId = 'step' + currentStep + '_option' + i;
+
+        var item = document.createElement('div');
+        item.className = 'answer-item';
+
+        var input = document.createElement('input');
+        input.type = 'radio';
+        input.className = 'answer-input';
+        input.name = 'step_' + currentStep;
+        input.id = inputId;
+        input.setAttribute('data-index', String(i));
+
+        var isChecked = (savedAnswer === opt.value);
+        if (isChecked) input.checked = true;
+
+        var label = document.createElement('label');
+        label.className = 'answer-card' + (isChecked ? ' selected' : '');
+        label.setAttribute('for', inputId);
+
+        var labelText = document.createElement('p');
+        labelText.className = 'answer-card-label';
+        labelText.textContent = opt.label;
+
+        label.appendChild(labelText);
+
+        if (opt.desc) {
+          var descText = document.createElement('p');
+          descText.className = 'answer-card-desc';
+          descText.textContent = opt.desc;
+          label.appendChild(descText);
+        }
+
+        item.appendChild(input);
+        item.appendChild(label);
+        answersWrap.appendChild(item);
+      }
+
+      setNextEnabled(typeof savedAnswer !== 'undefined');
+    }
+
+    function updateSelectedStyles() {
+      var cards = answersWrap.querySelectorAll('.answer-card');
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].classList.remove('selected');
+      }
+
+      var checked = answersWrap.querySelector('.answer-input:checked');
+      if (checked) {
+        var activeCard = checked.nextElementSibling;
+        if (activeCard) activeCard.classList.add('selected');
+      }
+    }
+
+    // --- CALCULATION LOGIC ---
+    function calculateResults() {
+      var userCount = answers.userCount;
+      var hourlyRate = answers.hourlyRate;
+      var identificationHours = answers.identificationHours;
+      var correctionHours = answers.correctionHours;
+      var aiValidationHours = answers.aiValidationHours;
+      var storageGrowthCost = answers.storageGrowthCost;
+      var storageAttributionPct = answers.storageAttributionPct;
+      var governanceMaturity = answers.governanceMaturity;
+
+      var reductionPctMap = { Low: 0.35, Medium: 0.20, High: 0.10 };
+      var reductionPct = reductionPctMap[governanceMaturity];
+
+      // Oversharing — monthly, annualized
+      var overshareIdSavings = identificationHours * 12 * hourlyRate * reductionPct;
+      var overshareIdHours = identificationHours * 12 * reductionPct;
+      var overshareFixSavings = correctionHours * 12 * hourlyRate * reductionPct;
+      var overshareFixHours = correctionHours * 12 * reductionPct;
+
+      // AI Readiness — ONE-TIME, do NOT multiply by 12
+      var aiSavings = aiValidationHours * hourlyRate * reductionPct;
+      var aiHours = aiValidationHours * reductionPct;
+
+      // Storage — dollars only, no hours
+      var storageSavings = storageGrowthCost * (storageAttributionPct / 100) * reductionPct;
+
+      // Aggregation
+      var totalAnnualSavings = overshareIdSavings + overshareFixSavings + aiSavings + storageSavings;
+      var totalHoursReclaimed = overshareIdHours + overshareFixHours + aiHours;
+      var fteEquivalent = totalHoursReclaimed / 2080;
+      var annualProtectCost = userCount * 18;
+      var netAnnualValue = totalAnnualSavings - annualProtectCost;
+      var roiPct = 0;
+      var paybackMonths = 0;
+
+      if (totalAnnualSavings !== 0) {
+        roiPct = ((totalAnnualSavings - annualProtectCost) / annualProtectCost) * 100;
+        paybackMonths = (annualProtectCost / totalAnnualSavings) * 12;
+      }
+
+      return {
+        governanceMaturity: governanceMaturity,
+        reductionPct: reductionPct,
+        userCount: userCount,
+        hourlyRate: hourlyRate,
+        overshareSavings: overshareIdSavings + overshareFixSavings,
+        overshareHours: overshareIdHours + overshareFixHours,
+        aiSavings: aiSavings,
+        aiHours: aiHours,
+        storageSavings: storageSavings,
+        totalAnnualSavings: totalAnnualSavings,
+        totalHoursReclaimed: totalHoursReclaimed,
+        fteEquivalent: fteEquivalent,
+        annualProtectCost: annualProtectCost,
+        netAnnualValue: netAnnualValue,
+        roiPct: roiPct,
+        paybackMonths: paybackMonths
+      };
+    }
+
+    function renderResults(r) {
+      var noSavings = (r.totalAnnualSavings === 0);
+      var negativeRoi = (r.totalAnnualSavings < r.annualProtectCost) && !noSavings;
+
+      metricRoi.classList.remove('negative');
+      negativeRoiNote.style.display = 'none';
+
+      if (noSavings) {
+        heroTotalSavings.textContent = 'No savings estimated';
+        metricHours.textContent = 'No savings estimated';
+        metricFte.textContent = 'No savings estimated';
+        metricRoi.textContent = 'No savings estimated';
+        metricPayback.textContent = 'No savings estimated';
+
+        cardOvershareSavings.textContent = 'No savings estimated';
+        cardOvershareHours.textContent = 'No savings estimated';
+        cardAiSavings.textContent = 'No savings estimated';
+        cardAiHours.textContent = 'No savings estimated';
+        cardStorageSavings.textContent = 'No savings estimated';
+
+        netAnnualValueLine.textContent = 'Net annual value: No savings estimated';
+      } else {
+        heroTotalSavings.textContent = fmtDollar(r.totalAnnualSavings);
+        metricHours.textContent = fmtHours(r.totalHoursReclaimed);
+        metricFte.textContent = fmtFte(r.fteEquivalent);
+        metricRoi.textContent = fmtPct(r.roiPct);
+
+        if (negativeRoi) {
+          metricRoi.classList.add('negative');
+          metricPayback.textContent = '> 12 months';
+          negativeRoiNote.style.display = 'block';
+        } else {
+          metricPayback.textContent = fmtMonths(r.paybackMonths);
+        }
+
+        cardOvershareSavings.textContent = fmtDollar(r.overshareSavings);
+        cardOvershareHours.textContent = fmtHours(r.overshareHours);
+        cardAiSavings.textContent = fmtDollar(r.aiSavings);
+        cardAiHours.textContent = fmtHours(r.aiHours);
+        cardStorageSavings.textContent = fmtDollar(r.storageSavings);
+
+        netAnnualValueLine.textContent = 'Net annual value: ' + fmtDollar(r.netAnnualValue);
+      }
+
+      assumptionsLine.textContent =
+        'Based on ' + r.governanceMaturity +
+        ' governance maturity (' + Math.round(r.reductionPct * 100) +
+        '% estimated reduction) at $' + Math.round(r.hourlyRate).toLocaleString('en-US') + '/hr.';
+
+      protectCostLine.textContent =
+        'Annual Protect cost: ' + fmtDollar(r.annualProtectCost) +
+        ' (based on ' + Math.round(r.userCount).toLocaleString('en-US') + ' users × $18/user/year)';
+    }
+
+    // === EVENTS ===
+    startBtn.addEventListener('click', function () {
+      currentStep = 1;
+      renderStep();
+      showScreen(screenQuestion);
+    });
+
+    backBtn.addEventListener('click', function () {
+      if (currentStep > 1) {
+        currentStep -= 1;
+        renderStep();
+        showScreen(screenQuestion);
+      }
+    });
+
+    nextBtn.addEventListener('click', function () {
+      var stepData = getStepData(currentStep);
+      if (typeof answers[stepData.key] === 'undefined') return;
+
+      if (currentStep < 8) {
+        currentStep += 1;
+        renderStep();
+        showScreen(screenQuestion);
+      } else {
+        var results = calculateResults();
+        renderResults(results);
+        showScreen(screenResults);
+      }
+    });
+
+    answersWrap.addEventListener('change', function (e) {
+      if (!e.target || !e.target.classList.contains('answer-input')) return;
+
+      var stepData = getStepData(currentStep);
+      var idx = Number(e.target.getAttribute('data-index'));
+      var selected = stepData.options[idx];
+
+      answers[stepData.key] = selected.value;
+      updateSelectedStyles();
+      setNextEnabled(true);
+    });
+
+    adjustBtn.addEventListener('click', function () {
+      currentStep = 1;
+      renderStep();
+      showScreen(screenQuestion);
+    });
+
+    startOverBtn.addEventListener('click', function () {
+      answers = {};
+      currentStep = 1;
+      renderStep();
+      showScreen(screenIntro);
+    });
+
+    // Initial render
+    renderStep();
+  </script>
+</div>
+```
